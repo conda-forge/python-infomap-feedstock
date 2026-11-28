@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "2.16.0"
+  version: "2.16.1"
   unlink_tests: python/test_ci_workflows.py python/test_reference_edits.py
   pytest_k_all: |-
     multilevel_modules_on_physical or multilevel_modules_states or precomputed or cli_main_exits_130_on_sigint or marker_block_present
@@ -21,13 +21,13 @@ package:
 
 source:
   - url: https://pypi.org/packages/source/i/infomap/infomap-${{ version }}.tar.gz
-    sha256: 1e1f13458cbc6fa4d89c559acf5e0bcfd11c5012100dff022f5861a871b56d70
+    sha256: 887ae4a0354c3ef4e145d9d95eb241476601654d901994f15bbdbe7f64c57c17
     target_directory: dist
     patches:
       - if: win
         then: 0000-no-win-clang.patch
   - url: https://github.com/mapequation/infomap/archive/refs/tags/v${{ version }}.tar.gz
-    sha256: 1b498e25a8001eeed3a4e5d2d00b8026dd85d3b51ede90e4a61dd9521aa34031
+    sha256: f8609c00e41f175b4123318308aadcdda0e391b8dfc79440dd83dc0713c2332a
     target_directory: src
 
 build:
